@@ -1,0 +1,47 @@
+import 'package:equatable/equatable.dart';
+import '../../models/weather.dart';
+
+
+
+enum WeatherStatus { initial, loading, success, failure }
+
+extension WeatherStatusX on WeatherStatus {
+  bool get isInitial => this == WeatherStatus.initial;
+  bool get isLoading => this == WeatherStatus.loading;
+  bool get isSuccess => this == WeatherStatus.success;
+  bool get isFailure => this == WeatherStatus.failure;
+}
+
+final class WeatherState extends Equatable {
+  final WeatherStatus status;
+  final Weather? weather;
+  final TemperatureUnits temperatureUnits;
+
+  const WeatherState({
+    this.status = WeatherStatus.initial,
+    this.weather,
+    this.temperatureUnits = TemperatureUnits.celsius,
+  });
+
+  WeatherState copyWith({
+    WeatherStatus? status,
+    Weather? weather,
+    TemperatureUnits? temperatureUnits,
+  }) {
+    return WeatherState(
+      status: status ?? this.status,
+      weather: weather ?? this.weather,
+      temperatureUnits: temperatureUnits ?? this.temperatureUnits,
+    );
+  }
+
+  @override
+  List<Object?> get props => [status, weather, temperatureUnits];
+}
+
+enum TemperatureUnits { fahrenheit, celsius }
+
+extension TemperatureUnitsX on TemperatureUnits {
+  bool get isFahrenheit => this == TemperatureUnits.fahrenheit;
+  bool get isCelsius => this == TemperatureUnits.celsius;
+}
